@@ -2,4 +2,4 @@ User-agent: *
 Allow: /$
 Allow: /v/
 Disallow: /
-Sitemap: https://mareehub.com.br/sitemap.xml
+Sitemap: https://habguest.com.br/sitemap.xml

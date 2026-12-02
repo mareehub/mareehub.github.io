@@ -1,3 +1,3 @@
-# Maree Hub
+# Habguest
 
-Site publicado do Maree Hub, uma solução Atlântico. Gerado automaticamente; não edite à mão.
+Site publicado do Habguest, uma solução Atlântico. Gerado automaticamente; não edite à mão.
