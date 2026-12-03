@@ -1,3 +1,3 @@
 # Habguest
 
-Site publicado do Habguest, uma solução Atlântico. Gerado automaticamente; não edite à mão.
+Site publicado do Habguest. Gerado automaticamente; não edite à mão.

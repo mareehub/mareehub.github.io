@@ -1,11 +1,11 @@
 /* Site do produto Habguest (D122, revisão 5): telas reais do sistema, um bloco por módulo vendável e planos por
-   unidade. Grid único de 1200px, Inter, índigo #6161FF e pílulas com seta. */
+   unidade. Grid único de 1200px, Inter e pílulas com seta. Cores: paleta do logo (D236): marinho, verde-mar e amarelo sol. */
 :root {
   --fundo: #FFFFFF; --suave: #F6F7FB; --borda: #E6E9EF; --borda-forte: #D0D4E4;
-  --tinta: #181B34; --texto: #323549; --texto2: #535768;
-  --acento: #6161FF; --acento-forte: #5050E6; --acento-suave: #EEF0FF;
-  --cond: #6161FF; --flat: #00C875; --guia: #FDAB3D; --coral: #FF3D57; --port: #579BFC; --roxo: #A25DDC;
-  --verde-texto: #00804A; --whats: #16A34A;
+  --tinta: #0B2D5B; --texto: #323549; --texto2: #535768;
+  --acento: #0B2D5B; --acento-forte: #082247; --acento-suave: #E8EEF6;
+  --cond: #2A4F86; --flat: #1FA386; --guia: #FFC233; --coral: #E0653F; --port: #6F87AD; --roxo: #7656B8;
+  --verde-texto: #127A64; --whats: #16A34A;
   --sombra: 0 12px 32px rgba(24, 27, 52, .06);
   --sombra-camadas: 0 1px 2px rgba(24, 27, 52, .04), 0 20px 50px rgba(24, 27, 52, .08);
   --sombra-forte: 0 2px 6px rgba(24, 27, 52, .05), 0 30px 70px rgba(24, 27, 52, .14);
@@ -42,7 +42,7 @@ button { font-family: inherit; }
 
 /* Pílula com seta */
 .pilula { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid var(--acento); background: var(--acento); color: #fff; font: 600 15px/1 Inter, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background .2s, border-color .2s, box-shadow .2s, transform .2s; }
-.pilula:hover { background: var(--acento-forte); border-color: var(--acento-forte); box-shadow: 0 12px 28px -10px rgba(97, 97, 255, .7); transform: translateY(-1px); }
+.pilula:hover { background: var(--acento-forte); border-color: var(--acento-forte); box-shadow: 0 12px 28px -10px rgba(11, 45, 91, .45); transform: translateY(-1px); }
 .pilula .seta { width: 18px; height: 18px; transition: transform .25s ease; }
 .pilula:hover .seta, .pilula:focus-visible .seta { transform: translateX(5px); }
 .pilula.grande { min-height: 58px; padding: 0 32px; font-size: 17px; }
@@ -57,8 +57,8 @@ button { font-family: inherit; }
 .topo-linha { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
 .marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
 .marca img { border-radius: 9px; }
-.marca b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; color: var(--tinta); }
-.marca em { font-style: normal; color: var(--acento); }
+.marca b { display: block; font-family: 'Plus Jakarta Sans', Inter, sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: #0B2D5B; }
+.marca em { font-style: normal; color: #1FA386; } /* D235: cores do logo */
 .marca small { display: block; font-size: 12px; color: var(--texto2); line-height: 1.2; }
 .menu { display: flex; align-items: center; gap: 2px; }
 .menu-item { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: var(--tinta); font: 500 15px Inter, sans-serif; padding: 8px 12px; border-radius: 10px; white-space: nowrap; }
@@ -79,13 +79,13 @@ button { font-family: inherit; }
 .hamburguer[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 
 /* Dobra principal */
-.hero { position: relative; padding: 72px 0 96px; background: radial-gradient(ellipse at top, #EEF0FF 0%, #FFFFFF 65%); overflow: hidden; }
+.hero { position: relative; padding: 72px 0 96px; background: radial-gradient(ellipse at top, #E8EEF6 0%, #FFFFFF 65%); overflow: hidden; }
 .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(180deg, rgba(246, 247, 251, 0), var(--suave)); pointer-events: none; }
 .hero .faixa { position: relative; z-index: 1; }
 .hero-texto { text-align: center; max-width: 900px; margin: 0 auto; }
-.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--acento-forte); background: #fff; border: 1px solid #DCDDFF; padding: 7px 16px; border-radius: 999px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(97, 97, 255, .1); }
+.badge { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--acento-forte); background: #fff; border: 1px solid #C9D6E6; padding: 7px 16px; border-radius: 999px; margin-bottom: 24px; box-shadow: 0 4px 14px rgba(11, 45, 91, .08); }
 .hero h1 { font-size: clamp(40px, 6.4vw, 78px); font-weight: 800; letter-spacing: -.04em; line-height: 1.04; }
-.hero h1 .grad { background: linear-gradient(90deg, #6161FF 0%, #00A35F 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1 .grad { background: linear-gradient(90deg, #0B2D5B 0%, #1FA386 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .sub { margin: 24px auto 0; max-width: 700px; font-size: clamp(17px, 1.7vw, 20px); color: var(--texto2); }
 .hero .pilula { margin-top: 36px; }
 .micro { margin-top: 16px; font-size: 14px; color: var(--texto2); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -112,7 +112,7 @@ a.janela { display: block; text-decoration: none; }
 .fatos-grade { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .fatos-grade p { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; background: #fff; border: 1px solid var(--borda); border-radius: var(--r-2xl); padding: 26px 20px; box-shadow: var(--sombra); transition: transform .3s, box-shadow .3s; }
 .fatos-grade p:hover { transform: translateY(-4px); box-shadow: var(--sombra-camadas); }
-.fatos-grade b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; background: linear-gradient(90deg, #6161FF, #00A35F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fatos-grade b { display: block; font-size: 44px; font-weight: 800; letter-spacing: -.04em; line-height: 1.05; background: linear-gradient(90deg, #0B2D5B, #1FA386); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .fatos-grade span { margin-top: 8px; font-size: 15px; color: var(--texto); line-height: 1.45; max-width: 230px; }
 .dois-lados { display: grid; grid-template-columns: 1.55fr 1fr; gap: 32px; align-items: center; margin-top: 72px; }
 .celulares { display: flex; justify-content: center; gap: 18px; }
@@ -218,7 +218,7 @@ a.janela { display: block; text-decoration: none; }
 
 /* Final escuro */
 .final { background: var(--tinta); padding: 120px 0; text-align: center; position: relative; overflow: hidden; }
-.final::before { content: ''; position: absolute; left: 50%; top: -45%; width: 1000px; height: 650px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(97, 97, 255, .4), transparent); pointer-events: none; }
+.final::before { content: ''; position: absolute; left: 50%; top: -45%; width: 1000px; height: 650px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(31, 163, 134, .35), transparent); pointer-events: none; }
 .final .faixa { position: relative; }
 .final h2 { color: #fff; }
 .final p { margin: 18px auto 36px; max-width: 640px; font-size: 18px; color: #C5C7D0; }
@@ -232,8 +232,6 @@ a.janela { display: block; text-decoration: none; }
 .rodape h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--texto2); margin-bottom: 4px; }
 .rodape nav a { color: var(--texto); text-decoration: none; font-size: 15px; }
 .rodape nav a:hover { color: var(--acento); }
-.assina { display: flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--texto2); font-size: 14px; }
-.assina img { height: 52px; width: auto; border-radius: 8px; padding: 3px 6px; border: 1px solid var(--borda); }
 .rodape-fim { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--borda); font-size: 13px; color: var(--texto2); }
 
 /* WhatsApp flutuante discreto: o rótulo só aparece ao passar o mouse, para não cobrir nada */
