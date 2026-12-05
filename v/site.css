@@ -194,6 +194,12 @@ a.janela { display: block; text-decoration: none; }
 .lista li::before { content: ''; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--flat); }
 .lista li::after { content: ''; position: absolute; left: 7px; top: 7px; width: 8px; height: 4px; border-left: 2px solid #0B3B24; border-bottom: 2px solid #0B3B24; transform: rotate(-45deg); }
 .plano .pilula { width: 100%; }
+.lancamento { display: table; margin: -8px auto 40px; background: var(--guia); color: var(--tinta); font-size: 14px; font-weight: 700; padding: 8px 18px; border-radius: 999px; }
+.faixas-preco { margin: 24px 0 28px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.faixas-preco li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 18px; background: var(--suave); border-radius: var(--r-lg); font-size: 15px; color: var(--texto); }
+.faixas-preco .valor { white-space: nowrap; color: var(--texto2); font-size: 13px; }
+.faixas-preco b { font-size: 22px; font-weight: 800; letter-spacing: -.03em; color: var(--tinta); }
+.nota-planos { text-align: center; margin-top: 20px; font-size: 14px; color: var(--texto2); }
 .volume { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; align-items: center; max-width: 960px; margin: 56px auto 0; background: var(--suave); border-radius: var(--r-3xl); padding: 32px 36px; }
 .volume h3 { font-size: 24px; font-weight: 800; }
 .volume p { margin-top: 8px; color: var(--texto2); }
