@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /$
-Allow: /v/
-Disallow: /
-Sitemap: https://habguest.com.br/sitemap.xml
