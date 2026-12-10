@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR" class="sem-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habguest · Você gerencia. O sistema automatiza.</title>
+<meta name="description" content="Habguest: o hub de tecnologia para condomínios, flats por temporada, hotéis e pousadas. Ordens de serviço, portaria, integração com Stays e guia digital do hóspede.">
+<link rel="canonical" href="https://habguest.com.br/">
+<meta name="theme-color" content="#0B2D5B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Habguest">
+<meta property="og:title" content="Habguest · Você gerencia. O sistema automatiza.">
+<meta property="og:description" content="O hub de tecnologia para condomínios, flats por temporada, hotéis e pousadas, com a melhor experiência de check-in do hóspede.">
+<meta property="og:url" content="https://habguest.com.br/">
+<meta property="og:image" content="https://habguest.com.br/v/previa.jpg?v=d236">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/v/simbolo-192.png?v=d236">
+<script>
+  // Quem chega de um e-mail de login, de um convite ou já está logado vai direto ao sistema (/entrar).
+  (function () {
+    var l = window.location;
+    var extra = l.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(utm_[a-z]+|fbclid|gclid|gbraid|wbraid)=/.test(p); });
+    if (/access_token|error_description|type=/.test(l.hash) || extra.length) { l.replace('/entrar' + l.search + l.hash); return; }
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        if (/^sb-.*-auth-token$/.test(k) || k === 'maree.convitePendente' || k === 'maree.conviteEmpresaPendente') { l.replace('/entrar'); return; }
+      }
+    } catch (e) { /* navegador sem armazenamento: mostra o site */ }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Habguest","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","url":"https://habguest.com.br/","description":"Hub de tecnologia para condomínios, flats por temporada, hotéis e pousadas: ordens de serviço, portaria, integração com Stays e guia digital do hóspede.","publisher":{"@type":"Organization","name":"Atlântico Facility & Temporada","url":"https://atlanticofacilitytemporada.com.br"}}
+</script>
+</head>
+<body>
+<!-- Ícones no traço do Lucide (2px), usados com <use href="#i-..."> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.5 9.5c.3 1.6 1.4 3.4 3.4 4.4l1.2-1 2 .9-.4 1.6c-3.6.4-7.3-3.4-7-7l1.6-.4.9 2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-predio" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><path d="M2.6 18.4a2 2 0 0 0-.6 1.4V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+    <symbol id="i-celular" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-chaveinglesa" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-rosto" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16M16 16h5v5"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
+    <symbol id="i-idioma" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    <symbol id="i-pessoas" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  </defs>
+</svg>
+
+<a class="pular" href="#conteudo" data-t="pular">Pular para o conteúdo</a>
+
+<header class="topo" id="topo">
+  <div class="faixa topo-linha">
+    <a class="marca" href="/" aria-label="Habguest">
+      <img src="/v/simbolo-192.png?v=d236" alt="" width="34" height="34">
+      <span><b>Hab<em>guest</em></b></span>
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a class="menu-item" href="#os" data-t="m.os">Ordens de serviço</a>
+      <a class="menu-item" href="#condominio" data-t="m.cond">Condomínio</a>
+      <a class="menu-item" href="#temporada" data-t="m.temp">Temporada</a>
+      <a class="menu-item" href="#guia" data-t="m.guia">Guia do Hóspede</a>
+      <a class="menu-item" href="#planos" data-t="m.planos">Planos</a>
+      <a class="menu-item na-gaveta" href="#atlantico">Atlântico</a>
+      <a class="menu-item so-gaveta" href="/entrar" data-t="entrar">Entrar</a>
+    </nav>
+    <div class="acoes">
+      <label class="idioma"><span class="oculto" data-t="idioma">Idioma</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-idioma"/></svg>
+        <select id="idioma"><option value="pt-BR">PT</option><option value="en">EN</option><option value="es">ES</option></select>
+      </label>
+      <a class="entrar so-largo" href="/entrar" data-t="entrar">Entrar</a>
+      <a class="pilula so-largo" data-whats="vendas" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="vendas">Falar com vendas</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <button class="hamburguer" id="abrirMenu" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- 1. Dobra principal com telas reais: painel do síndico, quadro de OS e calendário da portaria -->
+  <section class="hero">
+    <div class="faixa">
+      <div class="hero-texto revelar">
+        <p class="badge"><span aria-hidden="true">✦</span> <span data-t="h.badge">Condomínios · Flats por temporada · Hotéis e pousadas</span></p>
+        <h1 data-t="h.titulo">Você gerencia.<br><span class="grad">O sistema automatiza.</span></h1>
+        <p class="sub" data-t="h.sub">O hub de tecnologia feito para condomínios, flats por temporada, hotéis e pousadas, com a melhor experiência de check-in que o seu hóspede já teve.</p>
+        <a class="pilula grande" data-whats="comercial" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg><span data-t="h.cta">Falar com o comercial no WhatsApp</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <p class="micro"><span data-t="h.m1">Implantação guiada</span><i>✦</i><span data-t="h.m2">Suporte humanizado</span><i>✦</i><span data-t="h.m3">Demonstração gratuita</span></p>
+      </div>
+      <div class="vitrine-telas revelar">
+        <figure class="janela principal"><div class="barra"><i></i><i></i><i></i><span data-t="h.j1">Painel do síndico</span></div><img src="/v/tela-sindico.jpg?v=d236" alt="Painel do síndico com ocupação e gráfico dos próximos dias" width="1600" height="944" fetchpriority="high" data-t-alt="h.a1"></figure>
+        <figure class="janela lateral esquerda"><div class="barra"><i></i><i></i><i></i><span data-t="h.j2">Ordens de serviço</span></div><img src="/v/tela-os-quadro.jpg?v=d236" alt="Quadro de ordens de serviço" width="1400" height="642" data-t-alt="h.a2"></figure>
+        <figure class="janela lateral direita"><div class="barra"><i></i><i></i><i></i><span data-t="h.j3">Portaria · calendário</span></div><img src="/v/tela-portaria.jpg?v=d236" alt="Calendário de check-in da portaria" width="1600" height="793" data-t-alt="h.a3"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Fatos e o segundo bloco de telas: administradora e guia no celular -->
+  <section class="fatos">
+    <div class="faixa">
+      <div class="fatos-grade">
+        <p class="revelar"><b>0</b><span data-t="f.1">aplicativo para o hóspede instalar</span></p>
+        <p class="revelar"><b>3</b><span data-t="f.2">idiomas principais: português, inglês e espanhol</span></p>
+        <p class="revelar"><b>1</b><span data-t="f.3">lugar com tudo o que o hóspede precisa, sem depender de outros canais nem de ninguém</span></p>
+        <p class="revelar"><b>24h</b><span data-t="f.4">de autonomia: o guia responde enquanto a sua equipe descansa</span></p>
+      </div>
+      <div class="dois-lados revelar">
+        <figure class="janela"><div class="barra"><i></i><i></i><i></i><span data-t="d.j1">Administradora · reservas</span></div><img src="/v/tela-reservas.jpg?v=d236" alt="Reservas da administradora com o status do check-in de cada hóspede" width="1600" height="911" loading="lazy" data-t-alt="d.a1"></figure>
+        <div class="celulares">
+          <figure class="cel"><img src="/v/cel-cards.jpg?v=d236" alt="Guia do hóspede com os cards principais" width="508" height="1100" loading="lazy" data-t-alt="d.a2"></figure>
+          <figure class="cel alto"><img src="/v/cel-wifi.jpg?v=d236" alt="Wi-Fi no guia do hóspede, com senha e QR Code" width="508" height="1100" loading="lazy" data-t-alt="d.a3"></figure>
+        </div>
+      </div>
+      <p class="legenda-lados" data-t="d.leg">À esquerda, o que a administradora vê. À direita, o que o hóspede recebe no celular: um link, sem baixar nada.</p>
+    </div>
+  </section>
+
+  <!-- 3. Módulo: Ordens de serviço (o coração do condomínio) -->
+  <section class="secao modulo" id="os">
+    <div class="faixa modulo-grade">
+      <div class="modulo-texto revelar">
+        <span class="etiqueta cor-coral" data-t="os.selo">Módulo · Ordens de serviço</span>
+        <h2 data-t="os.titulo">Nenhuma manutenção esquecida no grupo de mensagens</h2>
+        <p class="modulo-sub" data-t="os.sub">Quem pede, quem executa e quem aprova enxergam o mesmo quadro, em tempo real.</p>
+        <ul class="destaques">
+          <li><span class="quad cor-coral"><svg class="ic"><use href="#i-chaveinglesa"/></svg></span><div><b data-t="os.1t">Quadro visual</b><span data-t="os.1">Arraste o card de coluna e todos veem o status na hora. Prazo, responsável, setor e fotos em cada OS.</span></div></li>
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-escudo"/></svg></span><div><b data-t="os.2t">Validação do síndico</b><span data-t="os.2">A OS só fecha depois de aprovada. Quem executou nunca valida o próprio serviço.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-celular"/></svg></span><div><b data-t="os.3t">Aberta pelo morador e pelo hóspede</b><span data-t="os.3">Pelo celular, com foto, direto do guia. Sem telefonema, sem bilhete na portaria.</span></div></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-relogio"/></svg></span><div><b data-t="os.4t">Atrasos à vista</b><span data-t="os.4">Fluxos de aprovação, setores e alerta do que passou do prazo.</span></div></li>
+        </ul>
+        <div class="modulo-acoes">
+          <a class="pilula" data-whats="d-os" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="demo">Quero uma demonstração</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="link-exemplo" href="/os?demo=1&amp;perfil=gestor" data-t="exemplo">ou abra o exemplo agora</a>
+        </div>
+      </div>
+      <figure class="janela modulo-img revelar"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-os-quadro.jpg?v=d236" alt="Quadro de ordens de serviço com colunas e prazos" width="1400" height="641" loading="lazy" data-t-alt="h.a2"></figure>
+    </div>
+  </section>
+
+  <!-- 4. Módulo: Gestão de condomínio -->
+  <section class="secao suave modulo" id="condominio">
+    <div class="faixa modulo-grade invertido">
+      <div class="modulo-texto revelar">
+        <span class="etiqueta cor-cond" data-t="co.selo">Módulo · Gestão de condomínio</span>
+        <h2 data-t="co.titulo">O síndico com o prédio inteiro na palma da mão</h2>
+        <p class="modulo-sub" data-t="co.sub">Ocupação, hóspedes na casa e check-ins pendentes ao abrir o painel, com gráficos dos próximos dias.</p>
+        <ul class="destaques">
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-predio"/></svg></span><div><b data-t="co.1t">Painel com indicadores</b><span data-t="co.1">Unidades, moradores, ocupação e relatórios para prestar contas, com planilha para baixar.</span></div></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-celular"/></svg></span><div><b data-t="co.2t">Comunicação pelo guia</b><span data-t="co.2">Comunicados e regras chegam ao morador e ao hóspede no mesmo lugar, com documentos para ler sem baixar.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><b data-t="co.3t">Área do morador</b><span data-t="co.3">Avisos, encomendas, visitas, reservas de áreas comuns e ocorrências pelo celular.</span></div></li>
+          <li><span class="quad cor-coral"><svg class="ic"><use href="#i-escudo"/></svg></span><div><b data-t="co.4t">Regras e controle</b><span data-t="co.4">Regras do check-in com termo LGPD, inadimplência, multas e advertências por unidade.</span></div></li>
+        </ul>
+        <div class="modulo-acoes">
+          <a class="pilula" data-whats="d-cond" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="demo">Quero uma demonstração</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="link-exemplo" href="/condominio?demo=1" data-t="exemplo">ou abra o exemplo agora</a>
+        </div>
+      </div>
+      <figure class="janela modulo-img revelar"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-sindico.jpg?v=d236" alt="Painel do síndico" width="1600" height="944" loading="lazy" data-t-alt="h.a1"></figure>
+    </div>
+  </section>
+
+  <!-- 5. Módulo: Portaria e recepção -->
+  <section class="secao modulo" id="portaria">
+    <div class="faixa modulo-grade">
+      <div class="modulo-texto revelar">
+        <span class="etiqueta cor-port" data-t="po.selo">Módulo · Portaria e recepção</span>
+        <h2 data-t="po.titulo">A portaria sabe quem é antes de a pessoa chegar</h2>
+        <p class="modulo-sub" data-t="po.sub">Calendário de check-in por unidade, com o check-in online já conferido. Feito para porteiros e recepcionistas.</p>
+        <ul class="destaques">
+          <li><span class="quad cor-port"><svg class="ic"><use href="#i-escudo"/></svg></span><div><b data-t="po.1t">Chegadas e saídas do dia</b><span data-t="po.1">Busca por nome, unidade, placa ou documento e um toque para registrar a entrada.</span></div></li>
+          <li><span class="quad cor-roxo"><svg class="ic"><use href="#i-rosto"/></svg></span><div><b data-t="po.2t">Integração com leitura facial</b><span data-t="po.2">A foto aprovada no check-in vira cadastro no leitor facial ou na catraca (Control iD, Intelbras e Hikvision).</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><b data-t="po.3t">Tudo num lugar só</b><span data-t="po.3">Hóspedes, visitantes, prestadores, veículos, encomendas e livro de ocorrências.</span></div></li>
+        </ul>
+        <div class="modulo-acoes">
+          <a class="pilula" data-whats="d-port" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="demo">Quero uma demonstração</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="link-exemplo" href="/portaria?demo=1&amp;aba=calendario" data-t="exemplo">ou abra o exemplo agora</a>
+        </div>
+      </div>
+      <figure class="janela modulo-img revelar"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-portaria.jpg?v=d236" alt="Calendário de check-in da portaria" width="1600" height="793" loading="lazy" data-t-alt="h.a3"></figure>
+    </div>
+  </section>
+
+  <!-- 6. Módulo: Administradora de temporada (com vistoria e garantia) -->
+  <section class="secao suave modulo" id="temporada">
+    <div class="faixa">
+      <div class="modulo-grade invertido">
+        <div class="modulo-texto revelar">
+          <span class="etiqueta cor-flat" data-t="te.selo">Módulo · Administradora de temporada</span>
+          <h2 data-t="te.titulo">Sua operação de flats sem planilha e sem discussão com hóspede</h2>
+          <p class="modulo-sub" data-t="te.sub">Reservas, check-in online, limpeza e manutenção numa tela, com prova de como cada apartamento foi entregue.</p>
+          <ul class="destaques">
+            <li><span class="quad cor-cond"><svg class="ic"><use href="#i-sync"/></svg></span><div><b data-t="te.1t">Integração com a Stays</b><span data-t="te.1">As reservas entram sozinhas, com nome, telefone, e-mail e quantidade de hóspedes, e o link do guia já pronto.</span></div></li>
+            <li><span class="quad cor-flat"><svg class="ic"><use href="#i-check"/></svg></span><div><b data-t="te.2t">Check-in online automático</b><span data-t="te.2">Documentos, termo LGPD e regras aceitas antes da chegada. A portaria recebe tudo conferido.</span></div></li>
+            <li><span class="quad cor-coral"><svg class="ic"><use href="#i-chaveinglesa"/></svg></span><div><b data-t="te.3t">Limpeza e manutenção por OS</b><span data-t="te.3">Escala de limpeza, enxoval e reparos com status, para a equipe e para o proprietário acompanhar.</span></div></li>
+          </ul>
+          <div class="modulo-acoes">
+            <a class="pilula" data-whats="d-temp" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="demo">Quero uma demonstração</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+            <a class="link-exemplo" href="/reservas?demo=1" data-t="exemplo">ou abra o exemplo agora</a>
+          </div>
+        </div>
+        <figure class="janela modulo-img revelar"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-reservas.jpg?v=d236" alt="Reservas da administradora" width="1600" height="911" loading="lazy" data-t-alt="d.a1"></figure>
+      </div>
+
+      <div class="garantia revelar">
+        <div class="garantia-cab">
+          <span class="etiqueta cor-flat" data-t="g.selo">Garantia de entrega</span>
+          <h3 data-t="g.titulo">Entregou, fotografou, está garantido</h3>
+          <p data-t="g.sub">O fim do "já estava assim quando eu cheguei" sem prova.</p>
+        </div>
+        <ol class="passos-garantia">
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-camera"/></svg></span><b data-t="g.1t">Fotos da entrega</b><span data-t="g.1">A administradora registra, no app, as fotos de como entregou cada cômodo.</span></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-relogio"/></svg></span><b data-t="g.2t">Até 4 horas para registrar</b><span data-t="g.2">O hóspede vê as fotos no guia e tem até 4 horas para abrir um sinistro por OS, com foto.</span></li>
+          <li><span class="quad cor-coral"><svg class="ic"><use href="#i-cadeado"/></svg></span><b data-t="g.3t">Registros garantidos</b><span data-t="g.3">Fotos e sinistros ficam com data e hora e não podem ser apagados.</span></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-check"/></svg></span><b data-t="g.4t">Resolução garantida</b><span data-t="g.4">Cada sinistro vira OS com responsável e só fecha depois de validado.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Módulo: Guia do hóspede -->
+  <section class="secao modulo guia-modulo" id="guia">
+    <div class="faixa modulo-grade">
+      <div class="modulo-texto revelar">
+        <span class="etiqueta cor-guia" data-t="gu.selo">Módulo · Guia do Hóspede</span>
+        <h2 data-t="gu.titulo">Tudo o que o hóspede pergunta, respondido antes da pergunta</h2>
+        <p class="modulo-sub" data-t="gu.sub">Um link ou QR Code, em português, inglês ou espanhol. Sem aplicativo para baixar, sem depender de ninguém.</p>
+        <ul class="destaques">
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-qr"/></svg></span><div><b data-t="gu.1t">Wi-Fi com QR Code</b><span data-t="gu.1">Aponta a câmera e conecta, ou copia a senha com um toque.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-check"/></svg></span><div><b data-t="gu.2t">Check-in online e acessos</b><span data-t="gu.2">Regras da casa e do condomínio aceitas, documentos enviados e senhas liberadas na hora certa.</span></div></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-celular"/></svg></span><div><b data-t="gu.3t">Os cards que importam</b><span data-t="gu.3">Aparelhos, tábua de marés, check-out, falar com o anfitrião, "algo quebrou?", emergência e loja da casa.</span></div></li>
+          <li><span class="quad cor-coral"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><b data-t="gu.4t">Sua marca, seu canal</b><span data-t="gu.4">O guia leva o nome e as cores da administradora, e a conversa acontece dentro dele.</span></div></li>
+        </ul>
+        <div class="modulo-acoes">
+          <a class="pilula" data-whats="d-guia" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="demo">Quero uma demonstração</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="link-exemplo" href="/r/demo?hospedado=1" data-t="exemploGuia">ou abra o guia de exemplo</a>
+        </div>
+      </div>
+      <div class="tres-celulares revelar" aria-label="Telas do guia do hóspede">
+        <figure class="cel"><img src="/v/cel-guia.jpg?v=d236" alt="Início do guia com check-in feito" width="508" height="1100" loading="lazy" data-t-alt="gu.a1"></figure>
+        <figure class="cel alto"><img src="/v/cel-cards.jpg?v=d236" alt="Cards principais do guia" width="508" height="1100" loading="lazy" data-t-alt="d.a2"></figure>
+        <figure class="cel"><img src="/v/cel-wifi.jpg?v=d236" alt="Wi-Fi com QR Code" width="508" height="1100" loading="lazy" data-t-alt="d.a3"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Antes e depois -->
+  <section class="secao suave" id="antes-depois">
+    <div class="faixa">
+      <header class="cabeca revelar">
+        <h2 data-t="ad.titulo">Do caos operacional ao piloto automático</h2>
+        <p data-t="ad.sub">Se a coluna da esquerda parece familiar, a da direita é o que muda na primeira semana.</p>
+      </header>
+      <div class="comparar">
+        <article class="lado sem revelar">
+          <p class="lado-tag" data-t="ad.sem">Sem o Habguest</p>
+          <h3 data-t="ad.semT">Caos operacional</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span data-t="ad.s1">Manutenção esquecida no meio do grupo de mensagens</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span data-t="ad.s2">Portaria perdida, com hóspede chegando sem cadastro</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span data-t="ad.s3">As mesmas perguntas de Wi-Fi e regras no WhatsApp, a cada reserva</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg><span data-t="ad.s4">Dano no apartamento sem prova de quem causou</span></li>
+          </ul>
+        </article>
+        <article class="lado com revelar">
+          <p class="lado-tag" data-t="ad.com">Com o Habguest</p>
+          <h3 data-t="ad.comT">Operação no piloto automático</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="ad.c1">Cada pedido vira OS, com prazo, responsável e validação</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="ad.c2">Check-in online integrado à portaria</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="ad.c3">Hóspede autônomo, com tudo no guia</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span data-t="ad.c4">Fotos da entrega e sinistro em até 4 horas, com registro garantido</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Planos: cada solução é um módulo vendável -->
+  <section class="secao" id="planos">
+    <div class="faixa">
+      <header class="cabeca revelar">
+        <h2 data-t="pl.titulo">Escolha o plano da sua operação</h2>
+        <p data-t="pl.sub">Preço fechado por tamanho do prédio ou por flat. Implantação guiada e treinamento da equipe em todos os planos.</p>
+      </header>
+
+      <p class="lancamento revelar" data-t="pl.lanc">Lançamento: 30% de desconto no 1º ano</p>
+
+      <p class="grupo-planos" data-t="pl.g1">Condomínios · preço fechado por tamanho do prédio</p>
+      <div class="planos dois">
+        <article class="plano revelar">
+          <div class="plano-topo">
+            <span class="etiqueta cor-cond" data-t="pl.1e">Condomínio</span>
+            <h3 data-t="pl.1n">Essencial</h3>
+            <p class="para" data-t="pl.1p">Portaria, reservas, OS, ESG, morador, comunicados, boletos e guia básico.</p>
+          </div>
+          <ul class="faixas-preco">
+            <li><span data-t="pl.f1">Até 50 unidades</span><span class="valor"><b>R$ 690</b><small data-t="pl.mes">/mês</small></span></li>
+            <li><span data-t="pl.f2">51 a 100 unidades</span><span class="valor"><b>R$ 990</b><small data-t="pl.mes">/mês</small></span></li>
+            <li><span data-t="pl.f3">101 a 200 unidades</span><span class="valor"><b>R$ 1.490</b><small data-t="pl.mes">/mês</small></span></li>
+          </ul>
+          <a class="pilula contorno" data-whats="p1" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="pl.quero">Quero este plano</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </article>
+        <article class="plano destaque revelar">
+          <p class="fita" data-t="pl.fita">Mais completo</p>
+          <div class="plano-topo">
+            <span class="etiqueta cor-cond" data-t="pl.1e">Condomínio</span>
+            <h3 data-t="pl.2n">Premium</h3>
+            <p class="para" data-t="pl.2p">Tudo do Essencial + guia completo: Loja, vistoria com fotos, região e passeios, avaliações e liberação facial.</p>
+          </div>
+          <ul class="faixas-preco">
+            <li><span data-t="pl.f1">Até 50 unidades</span><span class="valor"><b>R$ 890</b><small data-t="pl.mes">/mês</small></span></li>
+            <li><span data-t="pl.f2">51 a 100 unidades</span><span class="valor"><b>R$ 1.290</b><small data-t="pl.mes">/mês</small></span></li>
+            <li><span data-t="pl.f3">101 a 200 unidades</span><span class="valor"><b>R$ 1.890</b><small data-t="pl.mes">/mês</small></span></li>
+          </ul>
+          <a class="pilula" data-whats="p2" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="pl.quero">Quero este plano</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </article>
+      </div>
+      <p class="nota-planos" data-t="pl.acima">Acima de 200 unidades: sob consulta.</p>
+
+      <p class="grupo-planos" data-t="pl.g2">Administradoras e anfitriões · por flat</p>
+      <div class="planos dois">
+        <article class="plano revelar">
+          <div class="plano-topo">
+            <span class="etiqueta cor-flat" data-t="pl.3e">Temporada</span>
+            <h3 data-t="pl.3n">Temporada Essencial</h3>
+            <p class="preco"><b>R$ 29</b><span data-t="pl.porFlat">/flat/mês</span><small data-t="pl.3m">mínimo de R$ 390 por mês</small></p>
+          </div>
+          <ul class="lista">
+            <li data-t="pl.3.1">Reservas por iCal e Stays</li>
+            <li data-t="pl.3.2">Guia básico e check-in online</li>
+            <li data-t="pl.3.3">Conversa com o hóspede</li>
+          </ul>
+          <a class="pilula contorno" data-whats="p3" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="pl.quero">Quero este plano</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </article>
+        <article class="plano destaque revelar">
+          <p class="fita" data-t="pl.fita">Mais completo</p>
+          <div class="plano-topo">
+            <span class="etiqueta cor-flat" data-t="pl.3e">Temporada</span>
+            <h3 data-t="pl.4n">Temporada Premium</h3>
+            <p class="preco"><b>R$ 39</b><span data-t="pl.porFlat">/flat/mês</span><small data-t="pl.4m">mínimo de R$ 490 por mês</small></p>
+          </div>
+          <ul class="lista">
+            <li data-t="pl.4.1">Tudo do Essencial + guia completo</li>
+            <li data-t="pl.4.2">Loja, vistoria e limpeza</li>
+            <li data-t="pl.4.3">Região, avaliações e liberação facial</li>
+          </ul>
+          <a class="pilula" data-whats="p4" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><span data-t="pl.quero">Quero este plano</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </article>
+      </div>
+      <p class="nota-planos" data-t="pl.ex">Exemplo: 20 flats no Premium = R$ 780 por mês.</p>
+
+      <p class="opcional"><span class="quad cor-roxo"><svg class="ic"><use href="#i-rosto"/></svg></span><span data-t="pl.opc"><b>Opcional em qualquer plano:</b> integração com leitores faciais e catracas (Control iD, Intelbras e Hikvision): implantação a partir de R$ 990 por portaria e R$ 39/mês por leitor.</span></p>
+      <p class="opcional"><span class="quad cor-guia"><svg class="ic"><use href="#i-check"/></svg></span><span data-t="pl.cond"><b>Implantação única de R$ 1.500</b> em qualquer plano, com treinamento da equipe. <b>Plano anual:</b> 12 meses, com 2 meses grátis no pagamento à vista.</span></p>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <section class="secao suave" id="faq">
+    <div class="faixa estreita">
+      <header class="cabeca revelar"><h2 data-t="f.titulo">Perguntas frequentes</h2></header>
+      <div class="faq">
+        <details><summary><span data-t="f.1p">Vocês integram com a Stays?</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p data-t="f.1r">Sim. Com a integração, as reservas da Stays entram no Habguest com nome, telefone, e-mail e quantidade de hóspedes, na hora em que são feitas, e cada uma já ganha o link do guia.</p></details>
+        <details><summary><span data-t="f.2p">Funciona com leitor facial e catraca?</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p data-t="f.2r">Sim, como opcional. A foto que o hóspede tira no check-in online, depois de aprovada, vira cadastro no leitor facial ou na catraca do condomínio, com validade até o check-out. Hoje trabalhamos com Control iD, Intelbras e Hikvision.</p></details>
+        <details><summary><span data-t="f.3p">Como funciona o prazo de 4 horas para sinistro?</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p data-t="f.3r">A administradora registra as fotos de como entregou o apartamento. O hóspede vê essas fotos no guia e tem até 4 horas para registrar qualquer problema por OS, com foto. Depois disso, vale o que foi entregue. Os registros ficam com data e hora e não podem ser apagados.</p></details>
+        <details><summary><span data-t="f.4p">Como a equipe da portaria aprende a usar?</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p data-t="f.4r">A tela da portaria foi desenhada para ser usada sem manual. Na implantação, treinamos a equipe e acompanhamos os primeiros dias.</p></details>
+        <details><summary><span data-t="f.5p">O hóspede precisa baixar algum aplicativo?</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p data-t="f.5r">Não. O guia abre no navegador do celular, por link ou QR Code, em português, inglês ou espanhol.</p></details>
+        <details><summary><span data-t="f.6p">Tenho 400 flats. O preço acompanha?</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p data-t="f.6r">Sim. Nos planos Temporada o valor é por flat, e operações grandes recebem implantação e suporte dedicados. Fale com a gente para montar a proposta.</p></details>
+        <details><summary><span data-t="f.7p">Meus dados ficam seguros?</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></summary><p data-t="f.7r">Cada condomínio e cada empresa só enxerga os próprios dados, com a regra aplicada no banco. Acessos administrativos pedem verificação em duas etapas, tudo fica registrado e o hóspede assina o termo de consentimento da LGPD.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Quem está por trás: a Atlântico, com o site dela -->
+  <section class="secao modulo" id="atlantico">
+    <div class="faixa modulo-grade invertido">
+      <div class="modulo-texto revelar">
+        <span class="etiqueta cor-guia" data-t="at.selo">Testado na prática</span>
+        <h2 data-t="at.titulo">Feito por quem opera hospedagem de verdade</h2>
+        <p class="modulo-sub" data-t="at.sub">O Habguest nasceu na operação da Atlântico Facility &amp; Temporada, que administra flats por temporada no Condomínio Maré Alta, em Tamandaré (PE). O sistema nasceu para resolver o dia a dia dessa operação.</p>
+        <ul class="destaques">
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-chave"/></svg></span><div><b data-t="at.1t">Flats em Tamandaré e Carneiros</b><span data-t="at.1">Central de Reservas, promoções, pacotes e tábua das marés no site da Atlântico, com reserva direto, sem intermediários.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-predio"/></svg></span><div><b data-t="at.2t">Facility completo</b><span data-t="at.2">Limpeza padrão hoteleiro, manutenção, enxoval e equipe terceirizada para condomínios e proprietários.</span></div></li>
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-escudo"/></svg></span><div><b data-t="at.3t">Testado na própria operação</b><span data-t="at.3">Cada tela passa primeiro pelo Maré Alta, com hóspedes, portaria e manutenção de verdade.</span></div></li>
+        </ul>
+        <div class="modulo-acoes">
+          <a class="pilula" href="https://atlanticofacilitytemporada.com.br" target="_blank" rel="noopener"><span data-t="at.cta">Conhecer o site da Atlântico</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="link-exemplo" href="https://atlanticofacilitytemporada.com.br/reservas.html" target="_blank" rel="noopener" data-t="at.link">ou veja os flats disponíveis</a>
+        </div>
+      </div>
+      <a class="janela modulo-img revelar" href="https://atlanticofacilitytemporada.com.br" target="_blank" rel="noopener" aria-label="Abrir o site da Atlântico Facility &amp; Temporada"><div class="barra"><i></i><i></i><i></i><span>atlanticofacilitytemporada.com.br</span></div><img src="/v/tela-atlantico.jpg" alt="Página inicial do site da Atlântico Facility &amp; Temporada" width="1440" height="900" loading="lazy" data-t-alt="at.alt"></a>
+    </div>
+  </section>
+
+  <!-- 12. Chamada final -->
+  <section class="final">
+    <div class="faixa revelar">
+      <h2 data-t="fi.titulo">Pronto para transformar sua gestão?</h2>
+      <p data-t="fi.sub">Síndico, administradora, hotel ou pousada: fale com a gente e veja o sistema funcionando com a sua operação.</p>
+      <a class="pilula grande" data-whats="final" href="https://wa.me/5581997645359" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg><span data-t="fi.cta">Começar conversa no WhatsApp</span><svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      <a class="link-claro" href="/condominio?demo=1" data-t="fi.demo">ou teste o sistema de exemplo agora</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="faixa rodape-grade">
+    <div>
+      <a class="marca" href="/" aria-label="Habguest"><img src="/v/simbolo-192.png?v=d236" alt="" width="32" height="32"><span><b>Hab<em>guest</em></b></span></a>
+    </div>
+    <nav aria-label="Produto"><h3 data-t="r.produto">Produto</h3><a href="#os" data-t="m.os">Ordens de serviço</a><a href="#condominio" data-t="m.cond">Condomínio</a><a href="#temporada" data-t="m.temp">Temporada</a><a href="#guia" data-t="m.guia">Guia do Hóspede</a><a href="#planos" data-t="m.planos">Planos</a><a href="#atlantico">Atlântico</a></nav>
+    <nav aria-label="Contato"><h3 data-t="r.contato">Contato</h3><a data-whats="comercial" href="https://wa.me/5581997645359" target="_blank" rel="noopener">WhatsApp (81) 99764-5359</a><a href="https://www.instagram.com/atlanticotemporada/" target="_blank" rel="noopener">Instagram @atlanticotemporada</a><a href="https://atlanticofacilitytemporada.com.br" target="_blank" rel="noopener">atlanticofacilitytemporada.com.br</a></nav>
+    <nav aria-label="Legal"><h3 data-t="r.legal">Legal</h3><a href="/entrar" data-t="entrar">Entrar</a><a href="/entrar?doc=termos" data-t="r.termos">Termos de uso</a><a href="/entrar?doc=privacidade" data-t="r.privacidade">Política de privacidade</a></nav>
+  </div>
+  <div class="faixa rodape-fim"><p>© <span id="ano">2026</span> Habguest · LEONILSON DE ARAUJO BARBOZA - ME · CNPJ 47.633.279/0001-04</p></div>
+</footer>
+
+<a class="flutuante" data-whats="flutuante" href="https://wa.me/5581997645359" target="_blank" rel="noopener" aria-label="Falar com o comercial no WhatsApp">
+  <span class="flutuante-rotulo"><i></i><span data-t="flut">Comercial no WhatsApp</span></span>
+  <span class="flutuante-botao"><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg></span>
+</a>
+
+<script src="/v/site.js" defer></script>
+</body>
+</html>
