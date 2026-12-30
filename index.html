@@ -25,6 +25,8 @@
   // Quem chega de um e-mail de login ou de um convite vai direto ao sistema (/entrar). Quem está logado vê o site normalmente (D412).
   (function () {
     var l = window.location;
+    // D427: no app instalado nunca aparece o site, só o sistema.
+    if (window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) { l.replace('/entrar' + l.search + l.hash); return; }
     var extra = l.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(utm_[a-z]+|fbclid|gclid|gbraid|wbraid)=/.test(p); });
     if (/access_token|error_description|type=/.test(l.hash) || extra.length) { l.replace('/entrar' + l.search + l.hash); return; }
     // Endereços antigos da página única (habguest.com.br/#planos) seguem para a página de cada assunto.
