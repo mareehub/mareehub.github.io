@@ -413,3 +413,15 @@ button.menu-item { border: 0; background: transparent; cursor: pointer; }
   .personas { grid-template-columns: 1fr; }
   .hero-botoes .pilula { width: 100%; }
 }
+
+/* Títulos com a cor da marca na parte final (D410) e assembleia e governança */
+h1 .grad, h2 .grad { background: linear-gradient(90deg, #0B2D5B 0%, #1FA386 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .04em; }
+h1 .grad { background-image: linear-gradient(90deg, #1D4E89, #1FA386); }
+.final h2 .grad { background-image: linear-gradient(90deg, #5FD3B6, #FFC233); }
+#assembleia .cabeca .etiqueta { display: inline-block; margin-bottom: 14px; }
+.asm-destaques { grid-template-columns: repeat(2, 1fr); max-width: 960px; margin: 0 auto 40px; }
+.asm-telas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.asm-telas img { width: 100%; }
+.asm-telas figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(--texto2); }
+.asm-acoes { margin-top: 24px; text-align: center; }
+@media (max-width: 800px) { .asm-destaques, .asm-telas { grid-template-columns: 1fr; } }

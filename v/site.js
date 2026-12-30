@@ -212,6 +212,9 @@
   // Página /instalar (D409).
   Object.assign(T2.en, { 'in.titulo': 'Get Habguest', 'in.ios': 'iPhone and iPad', 'in.sub': 'Pick your device. The icon sits on your screen like any app.', 'in.baixar': 'Download', 'in.fim': 'Open it from the icon', 'in.a1': 'Tap Download', 'in.a2': 'Confirm with Install', 'in.i1': 'Tap Share', 'in.i2': 'Add to Home Screen', 'in.w1': 'Click Download in Chrome or Edge', 'in.m1': 'Chrome: click Download', 'in.m2': 'Safari: File, Add to Dock' });
   Object.assign(T2.es, { 'in.titulo': 'Descarga Habguest', 'in.ios': 'iPhone y iPad', 'in.sub': 'Elige tu aparato. El ícono queda en la pantalla como cualquier aplicación.', 'in.baixar': 'Descargar', 'in.fim': 'Ábrelo por el ícono', 'in.a1': 'Toca Descargar', 'in.a2': 'Confirma en Instalar', 'in.i1': 'Toca Compartir', 'in.i2': 'Añadir a pantalla de inicio', 'in.w1': 'Haz clic en Descargar en Chrome o Edge', 'in.m1': 'Chrome: haz clic en Descargar', 'in.m2': 'Safari: Archivo, Añadir al Dock' });
+  // Assembleia e governança (D410).
+  Object.assign(T2.en, { 'as.selo': 'Meetings and governance', 'as.titulo': 'Online owners’ meetings, from notice to signed minutes', 'as.sub': 'Call the meeting, meet by video, collect one vote per unit and leave with the minutes ready to review and sign.', 'as.1t': 'Video room and attendance', 'as.1': 'Meeting link, live quorum and recording with notice to participants.', 'as.2t': 'Voting by phone', 'as.2': 'One vote per unit, with the quorum of each agenda item.', 'as.3t': 'AI transcription', 'as.3': 'What is said in the room becomes text, with the speaker’s name.', 'as.4t': 'Minutes and signature', 'as.4': 'AI draft, review, PDF and sending for signature. Attendance and votes are locked.', 'as.a1': 'Meeting with voting open in the manager panel', 'as.a2': 'Minutes with the meeting transcript beside them', 'as.l1': 'Agenda and voting in progress', 'as.l2': 'Minutes with the transcript beside them' });
+  Object.assign(T2.es, { 'as.selo': 'Asambleas y gobernanza', 'as.titulo': 'Asamblea en línea, de la convocatoria al acta firmada', 'as.sub': 'Convoca, reúne por video, recoge un voto por unidad y sal con el acta lista para revisar y firmar.', 'as.1t': 'Sala de video y asistencia', 'as.1': 'Enlace de la reunión, cuórum en el momento y grabación con aviso a los participantes.', 'as.2t': 'Votación por el celular', 'as.2': 'Un voto por unidad, con el cuórum de cada punto.', 'as.3t': 'Transcripción con IA', 'as.3': 'Lo que se dice en la sala se vuelve texto, con el nombre de quien habló.', 'as.4t': 'Acta y firma', 'as.4': 'Borrador con IA, revisión, PDF y envío para firma. Asistencia y votos quedan bloqueados.', 'as.a1': 'Asamblea en votación en el panel', 'as.a2': 'Acta con la transcripción al lado', 'as.l1': 'Puntos y votación en curso', 'as.l2': 'Acta con la transcripción al lado' });
   ['en', 'es'].forEach(function (l) { for (var k in T2[l]) T[l][k] = T2[l][k]; });
   ['pt-BR', 'en', 'es'].forEach(function (l) { for (var k in MSG2[l]) MSG[l][k] = MSG2[l][k]; });
 
@@ -224,6 +227,20 @@
     try { var s = localStorage.getItem(CHAVE); if (s === 'pt-BR' || s === 'en' || s === 'es') return s; } catch (e) { /* sem armazenamento */ }
     var n = (navigator.language || 'pt').toLowerCase();
     return n.indexOf('en') === 0 ? 'en' : n.indexOf('es') === 0 ? 'es' : 'pt-BR';
+  }
+
+  // Pinta o final dos títulos com as cores da marca, em qualquer idioma (D410).
+  function colorirTitulos() {
+    document.querySelectorAll('h1, .cabeca h2, .modulo-texto h2, .app-texto h2, .final h2').forEach(function (h) {
+      if (h.children.length) return;
+      var palavras = h.textContent.trim().split(/\s+/);
+      if (palavras.length < 3) return;
+      var fim = document.createElement('span');
+      fim.className = 'grad';
+      fim.textContent = palavras.splice(palavras.length >= 6 ? -3 : -2).join(' ');
+      h.textContent = palavras.join(' ') + ' ';
+      h.appendChild(fim);
+    });
   }
 
   function aplicar(lang) {
@@ -241,6 +258,7 @@
       var m = MSG[lang][a.getAttribute('data-whats')] || MSG[lang].comercial;
       a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(m);
     });
+    colorirTitulos();
     document.getElementById('idioma').value = lang;
   }
 
