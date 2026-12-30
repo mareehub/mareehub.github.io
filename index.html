@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v/site.css?v=d410">
+<link rel="stylesheet" href="/v/site.css?v=d411b">
 </head>
 <body>
 <!-- Ícones no traço do Lucide (2px), usados com <use href="#i-..."> -->
@@ -81,10 +81,10 @@
       <div class="solucoes">
         <button type="button" class="menu-item" id="abrirSolucoes" aria-expanded="false" aria-controls="subSolucoes"><span data-t="m.sol">Soluções</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></button>
         <div class="sub-menu" id="subSolucoes">
-          <a href="/condominios" data-t="s.cond">Para Condomínios e Síndicos</a>
-          <a href="/temporada" data-t="s.temp">Para Administradoras de Temporada</a>
-          <a href="/hoteis-e-pousadas" data-t="s.hot">Para Hotéis e Pousadas</a>
-          <a href="/ordens-de-servico" data-t="m.os">Ordens de Serviço</a>
+          <a href="/condominios"><span class="quad cor-cond"><svg class="ic" aria-hidden="true"><use href="#i-predio"/></svg></span><span class="sm-txt"><b data-t="s.cond">Condomínios e síndicos</b><small data-t="mn.1">Portaria, mensagens, assembleia</small></span></a>
+          <a href="/temporada"><span class="quad cor-flat"><svg class="ic" aria-hidden="true"><use href="#i-chave"/></svg></span><span class="sm-txt"><b data-t="s.temp">Administradoras de temporada</b><small data-t="mn.2">Reservas, chat, vistoria e limpeza</small></span></a>
+          <a href="/hoteis-e-pousadas"><span class="quad cor-guia"><svg class="ic" aria-hidden="true"><use href="#i-celular"/></svg></span><span class="sm-txt"><b data-t="s.hot">Hotéis e pousadas</b><small data-t="mn.3">Check-in digital e autonomia 24h</small></span></a>
+          <a href="/ordens-de-servico"><span class="quad cor-coral"><svg class="ic" aria-hidden="true"><use href="#i-chaveinglesa"/></svg></span><span class="sm-txt"><b data-t="m.os">Ordens de serviço</b><small data-t="mn.4">Manutenção e tarefas num quadro</small></span></a>
         </div>
       </div>
       <a class="menu-item" href="/guia-do-hospede" data-t="m.guia">Guia do Hóspede</a>
@@ -197,6 +197,61 @@
   </div>
 </section>
 
+<!-- Chat hóspede e anfitrião (D411) -->
+  <section class="secao modulo" id="chat">
+    <div class="faixa modulo-grade chat-grade">
+      <div class="modulo-texto revelar">
+        <span class="etiqueta cor-guia" data-t="ch.selo">Chat da estadia</span>
+        <h2 data-t="ch.titulo">O hóspede fala com o anfitrião sem sair do guia</h2>
+        <p class="modulo-sub" data-t="ch.sub">Para anfitriões e administradoras de flats: dúvidas, pedidos e problemas da estadia num só chat, ligado à reserva.</p>
+        <ul class="destaques">
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-celular"/></svg></span><div><b data-t="ch.1t">Sem instalar nada</b><span data-t="ch.1">O hóspede abre o guia pelo link e já conversa.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><b data-t="ch.2t">Equipe responde no painel</b><span data-t="ch.2">As conversas das estadias reunidas numa tela, para a equipe toda acompanhar.</span></div></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-relogio"/></svg></span><div><b data-t="ch.3t">No tempo certo</b><span data-t="ch.3">Disponível de 2 dias antes da chegada até 7 dias depois da saída.</span></div></li>
+        </ul>
+        <div class="modulo-acoes"><a class="link-exemplo" href="/r/demo?hospedado=1" data-t="ch.ex">abra o guia de exemplo</a></div>
+      </div>
+      <figure class="janela modulo-img chat-tela revelar"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-chat-hospede.jpg?v=d411" alt="Chat do hóspede com o anfitrião no celular" data-t-alt="ch.a" width="780" height="1000" loading="lazy"></figure>
+    </div>
+  </section>
+<!-- Mensagens do condomínio (D411) -->
+  <section class="secao suave modulo" id="mensagens">
+    <div class="faixa modulo-grade">
+      <div class="modulo-texto revelar">
+        <span class="etiqueta cor-cond" data-t="ms.selo">Comunicação do condomínio</span>
+        <h2 data-t="ms.titulo">Síndico, administradora e moradores falando no mesmo lugar</h2>
+        <p class="modulo-sub" data-t="ms.sub">Acabe com o assunto perdido no grupo do WhatsApp. Cada conversa fica registrada, com responsável e confirmação de leitura.</p>
+        <ul class="destaques">
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><b data-t="ms.1t">Conversa por unidade e assunto</b><span data-t="ms.1">Proprietários, conselho e administradora, um a um ou para todos.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-predio"/></svg></span><div><b data-t="ms.2t">Grupos e comissões</b><span data-t="ms.2">Comissão de obras, conselho e outros grupos, com quem leu cada mensagem.</span></div></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-check"/></svg></span><div><b data-t="ms.3t">Nada se perde</b><span data-t="ms.3">Anexos, busca, responsável, aberta ou resolvida e exportação.</span></div></li>
+        </ul>
+        <div class="modulo-acoes"><a class="link-exemplo" href="/condominio?demo=1&secao=mensagens" data-t="exemplo">ou abra o exemplo agora</a></div>
+      </div>
+      <figure class="janela modulo-img revelar"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-mensagens.jpg?v=d411" alt="Tela de mensagens do síndico" data-t-alt="ms.a" width="1440" height="868" loading="lazy"></figure>
+    </div>
+  </section>
+<!-- Assembleia e governança (D410) -->
+  <section class="secao modulo" id="assembleia">
+    <div class="faixa">
+      <header class="cabeca revelar">
+        <span class="etiqueta cor-cond" data-t="as.selo">Assembleia e governança</span>
+        <h2 data-t="as.titulo">Assembleia online, da convocação à ata assinada</h2>
+        <p data-t="as.sub">Convoque, reúna por vídeo, colha os votos por unidade e saia com a ata pronta para revisar e assinar.</p>
+      </header>
+      <ul class="destaques asm-destaques revelar">
+        <li><span class="quad cor-cond"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><b data-t="as.1t">Sala de vídeo e presença</b><span data-t="as.1">Link da reunião, quórum calculado na hora e gravação com aviso aos participantes.</span></div></li>
+        <li><span class="quad cor-flat"><svg class="ic"><use href="#i-check"/></svg></span><div><b data-t="as.2t">Votação pelo celular</b><span data-t="as.2">Um voto por unidade, com o quórum de cada item da pauta.</span></div></li>
+        <li><span class="quad cor-guia"><svg class="ic"><use href="#i-celular"/></svg></span><div><b data-t="as.3t">Transcrição por IA</b><span data-t="as.3">O que é dito na sala vira texto, com o nome de quem falou.</span></div></li>
+        <li><span class="quad cor-coral"><svg class="ic"><use href="#i-escudo"/></svg></span><div><b data-t="as.4t">Ata e assinatura</b><span data-t="as.4">Rascunho gerado com IA, revisão, PDF e envio para assinatura. Presença e votos ficam travados.</span></div></li>
+      </ul>
+      <div class="asm-telas">
+        <figure class="revelar"><div class="janela"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-assembleia.jpg?v=d410" alt="Assembleia em votação no painel do síndico" width="1440" height="868" loading="lazy" data-t-alt="as.a1"></div><figcaption data-t="as.l1">Pauta e votação em andamento</figcaption></figure>
+        <figure class="revelar"><div class="janela"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-ata.jpg?v=d410" alt="Ata com a transcrição da reunião ao lado" width="1440" height="868" loading="lazy" data-t-alt="as.a2"></div><figcaption data-t="as.l2">Ata com a transcrição ao lado</figcaption></figure>
+      </div>
+      <p class="asm-acoes"><a class="link-exemplo" href="/condominio?demo=1&secao=assembleias" data-t="exemplo">ou abra o exemplo agora</a></p>
+    </div>
+  </section>
 <section class="secao app-secao" id="aplicativo">
   <div class="faixa app-grade">
     <div class="app-texto revelar">
@@ -238,6 +293,6 @@
   <span class="flutuante-rotulo"><i></i><span data-t="flut">Comercial no WhatsApp</span></span>
   <span class="flutuante-botao"><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg></span>
 </a>
-<script src="/v/site.js?v=d410" defer></script>
+<script src="/v/site.js?v=d411" defer></script>
 </body>
 </html>

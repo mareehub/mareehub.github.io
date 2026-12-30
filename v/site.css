@@ -425,3 +425,27 @@ h1 .grad { background-image: linear-gradient(90deg, #1D4E89, #1FA386); }
 .asm-telas figcaption { margin-top: 12px; text-align: center; font-size: 14px; color: var(--texto2); }
 .asm-acoes { margin-top: 24px; text-align: center; }
 @media (max-width: 800px) { .asm-destaques, .asm-telas { grid-template-columns: 1fr; } }
+
+/* Chat no celular e grade de recursos (D411) */
+.chat-grade .chat-tela { max-width: 360px; width: 100%; justify-self: center; }
+.destaques.recursos { grid-template-columns: repeat(3, 1fr); gap: 28px 32px; margin: 0; }
+@media (max-width: 900px) { .destaques.recursos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .destaques.recursos { grid-template-columns: 1fr; } }
+
+/* Menu Soluções (D411) */
+.sub-menu { top: calc(100% + 12px); min-width: 600px; padding: 12px; border-radius: 20px; grid-template-columns: 1fr 1fr; gap: 4px; }
+.solucoes.aberto .sub-menu { display: grid; }
+.sub-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 14px; }
+.sub-menu a { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px; text-decoration: none; color: var(--tinta); }
+.sub-menu a:hover, .sub-menu a:focus-visible { background: var(--suave); }
+.sub-menu .quad { width: 40px; height: 40px; }
+.sm-txt { display: grid; gap: 2px; min-width: 0; }
+.sm-txt b { font: 600 14.5px Inter, sans-serif; white-space: nowrap; }
+.sm-txt small { font-size: 13px; color: var(--texto2); line-height: 1.35; }
+@media (max-width: 1100px) {
+  .sub-menu, .solucoes.aberto .sub-menu { position: static; min-width: 0; grid-template-columns: 1fr; padding: 6px 0; border: 0; box-shadow: none; }
+  .sub-menu { display: none; }
+  .solucoes.aberto .sub-menu { display: grid; }
+  .sub-menu a { padding: 10px 8px; }
+  .sm-txt b { white-space: normal; }
+}

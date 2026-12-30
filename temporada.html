@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/v/site.css?v=d410">
+<link rel="stylesheet" href="/v/site.css?v=d411b">
 </head>
 <body>
 <!-- Ícones no traço do Lucide (2px), usados com <use href="#i-..."> -->
@@ -59,10 +59,10 @@
       <div class="solucoes">
         <button type="button" class="menu-item" id="abrirSolucoes" aria-expanded="false" aria-controls="subSolucoes"><span data-t="m.sol">Soluções</span><svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></button>
         <div class="sub-menu" id="subSolucoes">
-          <a href="/condominios" data-t="s.cond">Para Condomínios e Síndicos</a>
-          <a href="/temporada" data-t="s.temp">Para Administradoras de Temporada</a>
-          <a href="/hoteis-e-pousadas" data-t="s.hot">Para Hotéis e Pousadas</a>
-          <a href="/ordens-de-servico" data-t="m.os">Ordens de Serviço</a>
+          <a href="/condominios"><span class="quad cor-cond"><svg class="ic" aria-hidden="true"><use href="#i-predio"/></svg></span><span class="sm-txt"><b data-t="s.cond">Condomínios e síndicos</b><small data-t="mn.1">Portaria, mensagens, assembleia</small></span></a>
+          <a href="/temporada"><span class="quad cor-flat"><svg class="ic" aria-hidden="true"><use href="#i-chave"/></svg></span><span class="sm-txt"><b data-t="s.temp">Administradoras de temporada</b><small data-t="mn.2">Reservas, chat, vistoria e limpeza</small></span></a>
+          <a href="/hoteis-e-pousadas"><span class="quad cor-guia"><svg class="ic" aria-hidden="true"><use href="#i-celular"/></svg></span><span class="sm-txt"><b data-t="s.hot">Hotéis e pousadas</b><small data-t="mn.3">Check-in digital e autonomia 24h</small></span></a>
+          <a href="/ordens-de-servico"><span class="quad cor-coral"><svg class="ic" aria-hidden="true"><use href="#i-chaveinglesa"/></svg></span><span class="sm-txt"><b data-t="m.os">Ordens de serviço</b><small data-t="mn.4">Manutenção e tarefas num quadro</small></span></a>
         </div>
       </div>
       <a class="menu-item" href="/guia-do-hospede" data-t="m.guia">Guia do Hóspede</a>
@@ -132,6 +132,43 @@
 
     </div>
   </section>
+<!-- Chat hóspede e anfitrião (D411) -->
+  <section class="secao modulo" id="chat">
+    <div class="faixa modulo-grade chat-grade">
+      <div class="modulo-texto revelar">
+        <span class="etiqueta cor-guia" data-t="ch.selo">Chat da estadia</span>
+        <h2 data-t="ch.titulo">O hóspede fala com o anfitrião sem sair do guia</h2>
+        <p class="modulo-sub" data-t="ch.sub">Para anfitriões e administradoras de flats: dúvidas, pedidos e problemas da estadia num só chat, ligado à reserva.</p>
+        <ul class="destaques">
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-celular"/></svg></span><div><b data-t="ch.1t">Sem instalar nada</b><span data-t="ch.1">O hóspede abre o guia pelo link e já conversa.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><b data-t="ch.2t">Equipe responde no painel</b><span data-t="ch.2">As conversas das estadias reunidas numa tela, para a equipe toda acompanhar.</span></div></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-relogio"/></svg></span><div><b data-t="ch.3t">No tempo certo</b><span data-t="ch.3">Disponível de 2 dias antes da chegada até 7 dias depois da saída.</span></div></li>
+        </ul>
+        <div class="modulo-acoes"><a class="link-exemplo" href="/r/demo?hospedado=1" data-t="ch.ex">abra o guia de exemplo</a></div>
+      </div>
+      <figure class="janela modulo-img chat-tela revelar"><div class="barra"><i></i><i></i><i></i></div><img src="/v/tela-chat-hospede.jpg?v=d411" alt="Chat do hóspede com o anfitrião no celular" data-t-alt="ch.a" width="780" height="1000" loading="lazy"></figure>
+    </div>
+  </section>
+<!-- Tudo o que o sistema faz (D411) -->
+  <section class="secao suave modulo" id="recursos">
+    <div class="faixa">
+      <header class="cabeca revelar">
+        <span class="etiqueta cor-cond" data-t="rt.selo">Tudo no mesmo sistema</span>
+        <h2 data-t="rt.titulo">O que a sua operação de flats ganha com o Habguest</h2>
+      </header>
+      <ul class="destaques recursos revelar">
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-relogio"/></svg></span><div><b data-t="rt.0t">Reservas e histórico</b><span data-t="rt.0">Ficha completa de cada reserva, com notas e planilha.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-sync"/></svg></span><div><b data-t="rt.1t">Calendários dos canais</b><span data-t="rt.1">Importação das reservas por calendário.</span></div></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-celular"/></svg></span><div><b data-t="rt.2t">Guia por e-mail</b><span data-t="rt.2">O hóspede recebe o guia assim que a reserva é salva.</span></div></li>
+          <li><span class="quad cor-coral"><svg class="ic"><use href="#i-rosto"/></svg></span><div><b data-t="rt.3t">Check-in online</b><span data-t="rt.3">Dados de chegada antes de o hóspede sair de casa.</span></div></li>
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-camera"/></svg></span><div><b data-t="rt.4t">Vistoria e limpeza</b><span data-t="rt.4">Cada reserva vira um pedido de limpeza, com fotos.</span></div></li>
+          <li><span class="quad cor-flat"><svg class="ic"><use href="#i-chaveinglesa"/></svg></span><div><b data-t="rt.5t">Quadro de operações</b><span data-t="rt.5">Manutenção e tarefas com prazo e responsável.</span></div></li>
+          <li><span class="quad cor-guia"><svg class="ic"><use href="#i-check"/></svg></span><div><b data-t="rt.6t">Loja para o hóspede</b><span data-t="rt.6">Venda produtos e serviços pelo guia.</span></div></li>
+          <li><span class="quad cor-coral"><svg class="ic"><use href="#i-pessoas"/></svg></span><div><b data-t="rt.7t">Avaliações</b><span data-t="rt.7">Ouça o hóspede ao fim da estadia.</span></div></li>
+          <li><span class="quad cor-cond"><svg class="ic"><use href="#i-predio"/></svg></span><div><b data-t="rt.8t">Sua marca e parceiros</b><span data-t="rt.8">Sua logo no guia e indicações da região.</span></div></li>
+      </ul>
+    </div>
+  </section>
 <section class="secao modulo">
   <div class="faixa modulo-grade">
     <div class="modulo-texto revelar">
@@ -184,6 +221,6 @@
   <span class="flutuante-rotulo"><i></i><span data-t="flut">Comercial no WhatsApp</span></span>
   <span class="flutuante-botao"><svg class="ic" aria-hidden="true"><use href="#i-whats"/></svg></span>
 </a>
-<script src="/v/site.js?v=d410" defer></script>
+<script src="/v/site.js?v=d411" defer></script>
 </body>
 </html>
