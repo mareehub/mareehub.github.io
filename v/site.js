@@ -56,7 +56,7 @@
 
   var T = {
     en: {
-      pular: 'Skip to content', idioma: 'Language', entrar: 'Sign in', vendas: 'Talk to sales',
+      pular: 'Skip to content', instalar: 'Install the app', idioma: 'Language', entrar: 'Sign in', vendas: 'Talk to sales',
       'm.os': 'Work orders', 'm.cond': 'Building', 'm.temp': 'Short-stay', 'm.guia': 'Guest Guide', 'm.planos': 'Plans',
       'h.badge': 'Buildings · Short-stay flats · Hotels and inns', 'h.titulo': 'You manage.<br><span class="grad">The system automates.</span>',
       'h.sub': 'The technology hub built for buildings, short-stay flats, hotels and inns, with the best check-in experience your guests have ever had.',
@@ -129,7 +129,7 @@
       'at.cta': 'Visit the Atlântico website', 'at.link': 'or see the available flats', 'at.alt': 'Home page of the Atlântico Facility &amp; Temporada website'
     },
     es: {
-      pular: 'Ir al contenido', idioma: 'Idioma', entrar: 'Entrar', vendas: 'Hablar con ventas',
+      pular: 'Ir al contenido', instalar: 'Instalar la app', idioma: 'Idioma', entrar: 'Entrar', vendas: 'Hablar con ventas',
       'm.os': 'Órdenes de servicio', 'm.cond': 'Condominio', 'm.temp': 'Temporada', 'm.guia': 'Guía del Huésped', 'm.planos': 'Planes',
       'h.badge': 'Condominios · Flats por temporada · Hoteles y posadas', 'h.titulo': 'Tú gestionas.<br><span class="grad">El sistema automatiza.</span>',
       'h.sub': 'El hub de tecnología hecho para condominios, flats por temporada, hoteles y posadas, con la mejor experiencia de check-in que tu huésped haya tenido.',

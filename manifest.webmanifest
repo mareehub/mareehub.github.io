@@ -1,0 +1,17 @@
+{
+  "id": "/entrar",
+  "name": "Habguest",
+  "short_name": "Habguest",
+  "description": "Gestão de condomínios e hospedagem por temporada.",
+  "lang": "pt-BR",
+  "start_url": "/entrar",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0B2D5B",
+  "icons": [
+    { "src": "/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
