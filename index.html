@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/icones/apple-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <script>
-  // Quem chega de um e-mail de login, de um convite ou já está logado vai direto ao sistema (/entrar).
+  // Quem chega de um e-mail de login ou de um convite vai direto ao sistema (/entrar). Quem está logado vê o site normalmente (D412).
   (function () {
     var l = window.location;
     var extra = l.search.replace(/^\?/, '').split('&').filter(function (p) { return p && !/^(utm_[a-z]+|fbclid|gclid|gbraid|wbraid)=/.test(p); });
@@ -30,14 +30,6 @@
     // Endereços antigos da página única (habguest.com.br/#planos) seguem para a página de cada assunto.
     var antigas = { '#os': '/ordens-de-servico', '#condominio': '/condominios', '#portaria': '/condominios', '#temporada': '/temporada', '#guia': '/guia-do-hospede', '#guia-precos': '/guia-do-hospede', '#planos': '/planos', '#faq': '/planos' };
     if (antigas[l.hash]) { l.replace(antigas[l.hash]); return; }
-    // Quem veio de outra página do site quer ver o site, mesmo logado.
-    if (document.referrer.indexOf(l.origin + '/') === 0 && !/\/entrar/.test(document.referrer)) return;
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i) || '';
-        if (/^sb-.*-auth-token$/.test(k) || k === 'maree.convitePendente' || k === 'maree.conviteEmpresaPendente') { l.replace('/entrar'); return; }
-      }
-    } catch (e) { /* navegador sem armazenamento: mostra o site */ }
   })();
 </script>
 <script type="application/ld+json">
