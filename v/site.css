@@ -325,3 +325,11 @@ a.janela { display: block; text-decoration: none; }
   .faixa { padding-left: 16px; padding-right: 16px; }
   .fatos-grade, .rodape-grade { grid-template-columns: 1fr; }
 }
+
+/* Funções incluídas no guia (preços do guia do hóspede). */
+.incluidos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0 0 56px; }
+.incluidos li { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #fff; border: 1px solid var(--borda); border-radius: var(--r-lg); font-size: 15px; color: var(--tinta); font-weight: 600; }
+.incluidos .ic { flex: none; width: 18px; height: 18px; color: var(--acento); }
+#guia-precos .preco { white-space: nowrap; }
+@media (max-width: 900px) { .incluidos { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .incluidos { grid-template-columns: 1fr; } }
